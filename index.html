@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Hibba! The Maani & Aaloo Jee Experience</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for a dark, enchanting theme and festive elements */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --star-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background: linear-gradient(135deg, #0f0b38 0%, #30197D 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .main-card {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1.5s ease-out;
+            z-index: 20; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* FESTIVE ELEMENTS: STARS and BALLOONS */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--star-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        .balloon {
+            position: fixed;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50%;
+            z-index: 10; 
+            box-shadow: inset -10px -10px 0 rgba(0,0,0,0.07);
+            transform-origin: bottom center;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: #555;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(-100vh) rotate(-2deg); }
+        }
+        /* END FESTIVE ELEMENTS */
+
+        /* Quiz, Timeline, etc. styling */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid #fde047;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #ec4899; 
+            border: 3px solid #fde047; 
+            border-radius: 50%;
+        }
+        .wish-box {
+            background-color: #27134c; 
+            border: 1px solid #4a1f87;
+        }
+        #custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        #modal-content {
+            background: linear-gradient(145deg, #1f104d, #3c207d);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            text-align: center;
+            border: 3px solid #fde047;
+        }
+        .quiz-question button:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <!-- Custom Modal Structure -->
+    <div id="custom-modal">
+        <div id="modal-content" class="text-white">
+            <h3 class="text-3xl font-extrabold text-yellow-400 mb-4" id="modal-title">A Secret Potato Message! 🥔</h3>
+            <p class="text-xl mb-6" id="modal-body">You found the hidden Easter egg, Aaloo Jee! Just like a potato, you're perfect in every form—whether you're crispy or mashed, always my favorite side of life. Love you!</p>
+            <button onclick="closeModal()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-full transition duration-300">Close</button>
+        </div>
+    </div>
+
+    <!-- Script for Initialization and Festive Elements -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            
+            // Starfield Generation
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.top = ${Math.random() * 100}vh;
+                star.style.left = ${Math.random() * 100}vw;
+                star.style.animationDuration = ${Math.random() * 3 + 3}s;
+                star.style.animationDelay = ${Math.random() * 2}s;
+                body.appendChild(star);
+            }
+            
+            // Balloon Generation
+            const balloonColors = ['#fde047', '#ec4899', '#f87171', '#a78bfa']; // Yellow, Pink, Red, Purple
+            for (let i = 0; i < 6; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.backgroundColor = balloonColors[i % balloonColors.length];
+                balloon.style.left = ${Math.random() * 100}vw;
+                balloon.style.bottom = ${-10 - Math.random() * 20}vh; 
+                balloon.style.animationDelay = ${Math.random() * 5}s;
+                balloon.style.animationDuration = ${Math.random() * 10 + 10}s; 
+                body.appendChild(balloon);
+            }
+
+            document.getElementById('dynamic-greeting').textContent = "Happy Birthday, Aaloo Jee!";
+            typewriterEffect(); 
+        });
+        
+        // --- Typewriter Effect Logic ---
+        function typewriterEffect() {
+            const textElement = document.getElementById('typewriter-text');
+            const fullText = textElement.getAttribute('data-full-text');
+            textElement.textContent = '';
+            let i = 0;
+            const speed = 40; 
+
+            function type() {
+                if (i < fullText.length) {
+                    textElement.textContent += fullText.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // Quiz section becomes fully opaque once typing is done
+                    document.getElementById('quiz-section').style.opacity = '1';
+                }
+            }
+            type();
+        }
+    </script>
+    
+    <!-- Main Content Card -->
+    <div class="main-card w-full max-w-md mx-auto p-6 md:p-8 bg-white/10 backdrop-blur-sm rounded-3xl shadow-2xl border border-yellow-300/30 text-white transform transition-all duration-500 ease-in-out">
+        
+        <!-- Header (Only Greeting) -->
+        <header class="text-center mb-6">
+            <p id="dynamic-greeting" class="text-pink-400 text-3xl md:text-4xl font-extrabold mb-4 tracking-widest leading-tight">Happy Birthday, Aaloo Jee!</p>
+        </header>
+
+        <!-- Nicknames Section -->
+        <section class="mb-6 text-center">
+            <p class="text-xl text-gray-200 font-medium mb-3">You are my...</p>
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-4">
+                <span onclick="showModal('A Secret Potato Message! 🥔', 'You found the hidden Easter egg, Aaloo Jee! Just like a potato, you\'re perfect in every form—whether you\'re crispy or mashed, always my favorite side of life. Love you!')" class="cursor-pointer text-sm md:text-base font-medium bg-green-500/80 px-3 py-1 rounded-full shadow-lg hover:ring-4 ring-green-400 transition">#Potato 🥔</span>
+                <span class="text-sm md:text-base font-medium bg-pink-500/80 px-3 py-1 rounded-full shadow-lg">#MeriJaan</span>
+                <span class="text-sm md:text-base font-medium bg-red-500/80 px-3 py-1 rounded-full shadow-lg">#Sunshine</span>
+                <!-- Interactive Potato with modal -->
+            </div>
+        </section>
+
+        <!-- Personal Introduction (Typewriter Effect) -->
+        <section class="mb-10 p-4 bg-white/5 rounded-xl border border-pink-400/30 text-center min-h-[150px] flex items-center justify-center">
+            <p id="typewriter-text" data-full-text="Happy Birthday, Hibba. Every single day with you is a gift I never knew I deserved. You are my sunshine, my best friend, and the keeper of all my secrets. This little card can't hold all my love for you, but it's a small reminder that everything started the day you walked into my life. Every smile, every silly moment, every late-night chat—it all means the world to your Maani. You are simply legendary." class="text-lg text-gray-200 italic"></p>
+        </section>
+        
+        
+        <!-- WISHES FOR MY FOREVER LOVE (Heartwarming Messages) -->
+        <section id="wishes" class="mb-10">
+            <h2 class="text-3xl font-bold text-pink-400 mb-6 text-center border-b border-pink-400/30 pb-2">Wishes for My Forever Love</h2>
+            <div class="space-y-4">
+                
+                <div class="wish-box p-4 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-bold text-yellow-300 mb-1">1. Wishing you happiness...</h4>
+                    <p class="text-sm text-gray-300">I wish you a lifetime of joy that is as pure and constant as the love you give me. May every moment bring you the peace you deserve.</p>
+                </div>
+                
+                <div class="wish-box p-4 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-bold text-yellow-300 mb-1">2. Wishing you health...</h4>
+                    <p class="text-sm text-gray-300">May you have the strength and health to chase every dream, big or small. Never stop being the vibrant, amazing soul I fell in love with.</p>
+                </div>
+
+                <div class="wish-box p-4 rounded-xl shadow-lg">
+                    <h4 class="text-xl font-bold text-yellow-300 mb-1">3. Wishing us forever...</h4>
+                    <p class="text-sm text-gray-300">I wish us more adventures, fewer miles, and a future where we never have to say goodbye. Thank you for making our long-distance story worth every second.</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- THE HIBBA MAANI QUIZ -->
+        <section id="quiz-section" class="mb-10 p-6 bg-yellow-400/10 border border-yellow-400/50 rounded-xl text-center shadow-inner transition-opacity duration-500 opacity-100">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-4">The <span class="font-bold text-pink-400">Hibba Maani</span> Quiz!</h2>
+            <p id="quiz-intro" class="text-gray-200 mb-6">Answer these four questions correctly to prove you're the real Hibba and unlock the final wish!</p>
+            
+            <div id="quiz-content" class="space-y-4 text-left">
+                
+                <!-- Question 1: Favorite Nickname -->
+                <div class="quiz-question bg-white/10 p-4 rounded-lg" data-question="1" data-answer="C">
+                    <p class="font-semibold text-white mb-2">Q1: What is Maani's favorite nickname for you?</p>
+                    <div class="space-y-2 text-sm">
+                        <button onclick="checkAnswer(this, 1)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="A">A) My Sunflower</button>
+                        <button onclick="checkAnswer(this, 1)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="B">B) Little Star</button>
+                        <button onclick="checkAnswer(this, 1)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="C">C) Aaloo Jee</button>
+                    </div>
+                </div>
+
+                <!-- Question 2: Years of Forever Love -->
+                <div class="quiz-question bg-white/10 p-4 rounded-lg opacity-50 pointer-events-none" data-question="2" data-answer="C" id="question-2">
+                    <p class="font-semibold text-white mb-2">Q2: Hibba and Maani: How long will we be together?</p>
+                    <div class="space-y-2 text-sm">
+                        <button onclick="checkAnswer(this, 2)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="A">A) 3 Years (The current distance)</button>
+                        <button onclick="checkAnswer(this, 2)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="B">B) 5 Years (The dream goal)</button>
+                        <button onclick="checkAnswer(this, 2)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="C">C) 100 Years (Forever and a day!)</button>
+                    </div>
+                </div>
+
+                <!-- NEW Question 3: Sonu/Monu -->
+                <div class="quiz-question bg-white/10 p-4 rounded-lg opacity-50 pointer-events-none" data-question="3" data-answer="C" id="question-3">
+                    <p class="font-semibold text-white mb-2">Q3: If Maani has Sonu, then Hibba has...?</p>
+                    <div class="space-y-2 text-sm">
+                        <button onclick="checkAnswer(this, 3)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="A">A) Imtiaz</button>
+                        <button onclick="checkAnswer(this, 3)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="B">B) Jackson</button>
+                        <button onclick="checkAnswer(this, 3)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="C">C) Monu</button>
+                        <button onclick="checkAnswer(this, 3)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="D">D) Mushtaaq</button>
+                    </div>
+                </div>
+
+                <!-- Original Question 3 now Q4: Hibba's Favorite Thing -->
+                <div class="quiz-question bg-white/10 p-4 rounded-lg opacity-50 pointer-events-none" data-question="4" data-answer="C" id="question-4">
+                    <p class="font-semibold text-white mb-2">Q4: What does Hibba like the most in the entire world?</p>
+                    <div class="space-y-2 text-sm">
+                        <button onclick="checkAnswer(this, 4)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="A">A) Studying Advanced Calculus</button>
+                        <button onclick="checkAnswer(this, 4)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="B">B) Standing in Line at the DMV</button>
+                        <button onclick="checkAnswer(this, 4)" class="w-full p-3 rounded-md bg-pink-500/70 hover:bg-pink-500/90 transition text-white text-left" data-value="C">C) Hugs with Maani</button>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <p id="quiz-success" class="hidden text-xl font-bold text-green-400 mt-6 p-3 bg-white/10 rounded-lg">✅ ACCESS GRANTED! Scroll for the Final Wish!</p>
+        </section>
+
+        <!-- Timeline of Adventures -->
+        <section id="timeline" class="mb-10">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-6 text-center border-b border-yellow-400/30 pb-2">A Timeline of Our Adventures</h2>
+            <div class="space-y-8 pl-4">
+                
+                <div class="timeline-item pb-4">
+                    <p class="text-sm text-yellow-300 font-bold mb-1">THE FIRST TIME</p>
+                    <h3 class="text-xl font-semibold text-white">The Starbucks Meetup</h3>
+                    <p class="text-gray-300 text-sm">The day the legendary <span class="font-bold text-pink-400">Aaloo Jee</span> was just a shy girl in a Starbucks. And yes, the legendary "Thigh Clap" that made Maani feel the burn for hours. Unforgettable.</p>
+                </div>
+
+                <div class="timeline-item pb-4">
+                    <p class="text-sm text-yellow-300 font-bold mb-1">THE MEMORY I CHERISH</p>
+                    <h3 class="text-xl font-semibold text-white">The Beach</h3>
+                    <p class="text-gray-300 text-sm">That peaceful day at the beach where the silence spoke volumes about our connection. I truly cherish that memory forever.</p>
+                </div>
+                
+                <div class="timeline-item pb-4">
+                    <p class="text-sm text-yellow-300 font-bold mb-1">THE HILARIOUS DISASTER</p>
+                    <h3 class="text-xl font-semibold text-white">The Great Fall at KFC</h3>
+                    <p class="text-gray-300 text-sm">The unforgettable moment at KFC when you fell while trying to get the perfect picture of us. It was hilarious! I'm glad you're okay, but I'm forever teasing you about this! 😂</p>
+                </div>
+                
+                 <div class="timeline-item pb-4">
+                    <p class="text-sm text-yellow-300 font-bold mb-1">3 YEARS & COUNTING</p>
+                    <h3 class="text-xl font-semibold text-white">The Long Distance Love Story</h3>
+                    <p class="text-gray-300 text-sm">Three years of distance, but a lifetime of connection. Every video call proves that our bond can conquer any miles. I'll always be waiting for you.</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- FINAL BIRTHDAY WISH SECTION -->
+        <section id="final-wish" class="p-6 bg-white/10 border border-pink-400/50 rounded-xl text-center shadow-inner mt-8">
+            <p class="text-xl md:text-2xl font-light text-gray-100 italic mb-4">
+                "My heart, my dearest Hibba...
+            </p>
+            <p class="text-2xl md:text-3xl font-semibold text-yellow-300">
+                You light up my life like a million stars. I'm the luckiest man in the world to call you mine. Let's make this the most memorable year yet.
+            </p>
+            <br>
+            <p class="text-2xl md:text-3xl font-semibold text-pink-400">
+                You are my destiny, my favorite person, and my forever love.
+            </p>
+            <p class="text-xl md:text-2xl font-light text-gray-100 italic mt-4">
+                I love you forever."
+            </p>
+            
+            <!-- Custom Saying -->
+            <p class="text-3xl md:text-4xl font-extrabold text-yellow-400 mt-6 pt-4 border-t border-pink-400/30">
+                Hibba and Maani for 100 Years!!
+            </p>
+        </section>
+
+        <!-- Footer (Updated Signature) -->
+        <footer class="mt-8 text-center border-t border-yellow-400/20 pt-4">
+            <p class="text-sm text-gray-300">
+                Sending all my love,
+            </p>
+            <p class="text-2xl font-extrabold text-pink-400">
+                Maani
+            </p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Quiz, Confetti, and Modal -->
+    <script>
+        let correctAnswers = 0;
+        const totalQuestions = 4; // Total questions
+
+        // Quiz Logic 
+        function checkAnswer(button, questionNumber) {
+            const parentDiv = button.closest('.quiz-question');
+            const correctAnswer = parentDiv.getAttribute('data-answer');
+            const selectedAnswer = button.getAttribute('data-value');
+            
+            parentDiv.querySelectorAll('button').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-pink-500/90');
+            });
+
+            if (selectedAnswer === correctAnswer) {
+                correctAnswers++;
+                button.classList.add('bg-green-600/90');
+                
+                const nextQuestion = document.getElementById(question-${questionNumber + 1});
+                if (nextQuestion) {
+                    // Unlock the next question
+                    nextQuestion.classList.remove('opacity-50', 'pointer-events-none');
+                    showModal('Correct!', That’s my Meri Jaan! Moving to question ${questionNumber + 1}., 'success');
+                }
+                
+                if (correctAnswers === totalQuestions) {
+                    // Quiz finished
+                    document.getElementById('quiz-content').style.opacity = '0.5';
+                    document.getElementById('quiz-success').classList.remove('hidden');
+                    showModal('Quiz Complete!', 'You passed with flying colors! Your final birthday wish is waiting at the very bottom of the card.', 'success');
+                    startConfetti(); // Start confetti on quiz completion
+                }
+            } else {
+                button.classList.add('bg-red-600/90');
+                
+                // Highlight the correct answer
+                parentDiv.querySelectorAll('button').forEach(btn => {
+                    if (btn.getAttribute('data-value') === correctAnswer) {
+                        btn.classList.add('border-2', 'border-green-400', 'bg-green-900/50');
+                    }
+                });
+
+                showModal('Oops!', 'Try again, Aaloo Jee! Don\'t worry, Maani believes in you. The correct answer is highlighted.', 'error');
+            }
+        }
+
+        // Modal Functions
+        function showModal(title, body, type = 'default') {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            
+            const modalContent = document.getElementById('modal-content');
+            modalContent.classList.remove('border-yellow-400', 'border-red-400', 'border-green-400');
+            
+            if (type === 'success') {
+                modalContent.classList.add('border-green-400');
+            } else if (type === 'error') {
+                modalContent.classList.add('border-red-400');
+            } else {
+                 modalContent.classList.add('border-yellow-400');
+            }
+
+            document.getElementById('custom-modal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('custom-modal').style.display = 'none';
+        }
+
+        // Confetti Logic
+        function startConfetti() {
+            const colors = ['#fde047', '#ec4899', '#f87171', '#a78bfa'];
+            const confettiCount = 50;
+            const container = document.body;
+            
+            let styleSheet = document.getElementById('confetti-styles');
+            if (!styleSheet) {
+                styleSheet = document.createElement("style");
+                styleSheet.type = "text/css";
+                styleSheet.id = 'confetti-styles';
+                styleSheet.innerText = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(105vh) rotate(720deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(styleSheet);
+            }
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('confetti');
+                flake.style.width = ${Math.random() * 8 + 4}px;
+                flake.style.height = flake.style.width;
+                flake.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                flake.style.left = ${Math.random() * 100}vw;
+                flake.style.top = ${-20 - Math.random() * 30}px;
+                flake.style.position = 'fixed';
+                flake.style.borderRadius = '50%';
+                flake.style.opacity = '0.9';
+                flake.style.zIndex = '50';
+                
+                const duration = Math.random() * 3 + 2; 
+                const delay = Math.random() * 0.5;
+                const spin = Math.random() * 360;
+
+                flake.style.animation = fall ${duration}s linear ${delay}s forwards;
+                flake.style.transform = rotate(${spin}deg);
+                
+                container.appendChild(flake);
+            }
+            
+            setTimeout(() => {
+                document.querySelectorAll('.confetti').forEach(c => c.remove());
+            }, 5500);
+        }
+    </script>
+</body>
+</html>
